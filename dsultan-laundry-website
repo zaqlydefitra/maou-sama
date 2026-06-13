@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi D'Sultan Laundry</title>
+    <script src="https://cdn.jsdelivr.net/tailwind"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sultanDark: '#111827',
+                        sultanBlue: '#0284c7',
+                        sultanPink: '#db2777',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <nav class="bg-sultanDark text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold tracking-wider text-sultanPink">D'SULTAN <span class="text-white">LAUNDRY</span></span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-sultanPink transition">Home</a>
+                    <a href="#fitur" class="hover:text-sultanPink transition">Fitur Utama</a>
+                    <a href="#tracking" class="bg-sultanPink px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition"><i class="fa-solid fa-magnifying-glass mr-2"></i>Lacak Pesanan</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="bg-gradient-to-r from-sultanDark to-slate-900 text-white py-20 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#db2777_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-sultanBlue/20 text-sultanBlue px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">Premium Laundry Services</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-4 mb-6 leading-tight">#weserveyoubetter</h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+                Sistem Informasi Laundry Modern berbasis web dengan tracking status real-time terintegrasi WhatsApp API di Padang, Sumatera Barat.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#tracking" class="bg-sultanPink text-white px-8 py-3.5 rounded-xl font-bold shadow-lg hover:bg-pink-700 transition transform hover:-translate-y-0.5">Mulai Lacak Cucian</a>
+                <a href="#tentang" class="bg-slate-800 border border-slate-700 text-white px-8 py-3.5 rounded-xl font-bold hover:bg-slate-700 transition">Pelajari Selengkapnya</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="tentang" class="max-w-6xl mx-auto -mt-10 px-4 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex items-start space-x-4">
+                <div class="bg-pink-100 text-sultanPink p-3 rounded-xl"><i class="fa-solid fa-location-dot text-xl"></i></div>
+                <div>
+                    <h4 class="font-bold text-lg">Lokasi Kami</h4>
+                    <p class="text-sm text-slate-500">Padang, Sumatera Barat</p>
+                </div>
+            </div>
+            <div class="flex items-start space-x-4 border-y md:border-y-0 md:border-x border-slate-100 py-4 md:py-0 md:px-6">
+                <div class="bg-blue-100 text-sultanBlue p-3 rounded-xl"><i class="fa-solid fa-clock text-xl"></i></div>
+                <div>
+                    <h4 class="font-bold text-lg">Jam Operasional</h4>
+                    <p class="text-sm text-slate-500">Senin - Minggu, 07.00 - 21.00 WIB</p>
+                </div>
+            </div>
+            <div class="flex items-start space-x-4">
+                <div class="bg-emerald-100 text-emerald-600 p-3 rounded-xl"><i class="fa-solid fa-phone text-xl"></i></div>
+                <div>
+                    <h4 class="font-bold text-lg">Hubungi Kami</h4>
+                    <p class="text-sm text-slate-500">082187769903</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tracking" class="max-w-4xl mx-auto py-20 px-4">
+        <div class="bg-white border border-slate-100 rounded-3xl shadow-xl p-6 md:p-10">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-2">Lacak Pesanan Anda</h2>
+                <p class="text-slate-500">Masukkan kode transaksi unik Anda untuk melihat status pengerjaan cucian secara real-time.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mb-10">
+                <div class="relative flex-grow">
+                    <i class="fa-solid fa-receipt absolute left-4 top-4 text-slate-400"></i>
+                    <input type="text" id="inputKode" placeholder="Contoh: TRX-0045" class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sultanBlue uppercase font-semibold">
+                </div>
+                <button onclick="lacakPesanan()" class="bg-sultanBlue text-white px-6 py-3.5 rounded-xl font-bold hover:bg-sky-700 transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Lacak
+                </button>
+            </div>
+
+            <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 p-4 rounded-xl text-center font-medium mb-6">
+                <i class="fa-solid fa-triangle-exclamation mr-2"></i> Kode transaksi tidak ditemukan!
+            </div>
+
+            <div id="hasilTracking" class="hidden border-t border-slate-100 pt-8 animate-fade-in">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-50 p-4 rounded-2xl mb-8 gap-4">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kode Transaksi</p>
+                        <h3 id="resKode" class="text-xl font-black text-slate-800"></h3>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nama Pelanggan</p>
+                        <h3 id="resNama" class="text-lg font-bold text-slate-700"></h3>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Detail Layanan</p>
+                        <p id="resLayanan" class="text-sm font-medium text-slate-600"></p>
+                    </div>
+                </div>
+
+                <div class="relative flex flex-col md:flex-row justify-between items-center gap-6 md:gap-2 mt-8 px-4">
+                    <div class="absolute top-1/2 left-0 right-0 h-1 bg-slate-200 -translate-y-1/2 hidden md:block z-0"></div>
+                    
+                    <div id="step-MENUNGGU" class="flex md:flex-col items-center gap-4 md:gap-2 z-10 w-full md:w-auto">
+                        <div class="icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="text-left md:text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Tahap 1</p>
+                            <p class="font-bold text-sm">Menunggu</p>
+                        </div>
+                    </div>
+
+                    <div id="step-DICUCI" class="flex md:flex-col items-center gap-4 md:gap-2 z-10 w-full md:w-auto">
+                        <div class="icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all"><i class="fa-solid fa-soap"></i></div>
+                        <div class="text-left md:text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Tahap 2</p>
+                            <p class="font-bold text-sm">Dicuci</p>
+                        </div>
+                    </div>
+
+                    <div id="step-DIKERINGKAN" class="flex md:flex-col items-center gap-4 md:gap-2 z-10 w-full md:w-auto">
+                        <div class="icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all"><i class="fa-solid fa-wind"></i></div>
+                        <div class="text-left md:text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Tahap 3</p>
+                            <p class="font-bold text-sm">Dikeringkan</p>
+                        </div>
+                    </div>
+
+                    <div id="step-DISETRIKA" class="flex md:flex-col items-center gap-4 md:gap-2 z-10 w-full md:w-auto">
+                        <div class="icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all"><i class="fa-solid fa-shirt"></i></div>
+                        <div class="text-left md:text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Tahap 4</p>
+                            <p class="font-bold text-sm">Disetrika</p>
+                        </div>
+                    </div>
+
+                    <div id="step-SIAP" class="flex md:flex-col items-center gap-4 md:gap-2 z-10 w-full md:w-auto">
+                        <div class="icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="text-left md:text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Tahap 5</p>
+                            <p class="font-bold text-sm">Siap Ambil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-blue-50 border border-blue-100 rounded-2xl p-4 flex items-start gap-4">
+                    <div class="text-sultanBlue text-xl mt-0.5"><i class="fa-solid fa-circle-info"></i></div>
+                    <div>
+                        <h5 class="font-bold text-blue-900">Informasi Tambahan</h5>
+                        <p class="text-sm text-blue-700 mt-0.5" id="resEstimasi"></p>
+                        <p class="text-xs text-blue-500 mt-2"><i class="fa-brands fa-whatsapp font-bold text-emerald-500"></i> Notifikasi otomatis akan dikirim ke WhatsApp Anda setiap kali status berubah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="bg-slate-100 py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-3">Fitur Utama Sistem (SRS)</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Dirancang untuk mendigitalisasi operasional laundry agar lebih aman, cepat, dan transparan.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-pink-50 text-sultanPink rounded-xl flex items-center justify-center text-xl mb-4 font-black">01</div>
+                    <h3 class="text-xl font-bold mb-2">Manajemen Pelanggan</h3>
+                    <p class="text-slate-500 text-sm">Pencatatan data pelanggan meliputi nama, no HP, alamat, serta pembuatan kartu anggota secara digital.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-blue-50 text-sultanBlue rounded-xl flex items-center justify-center text-xl mb-4 font-black">02</div>
+                    <h3 class="text-xl font-bold mb-2">Pemesanan Laundry</h3>
+                    <p class="text-slate-500 text-sm">Pilih jenis layanan, timbang berat (kg), otomatis hitung biaya, dan buat kode transaksi pelacakan.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4 font-black">03</div>
+                    <h3 class="text-xl font-bold mb-2">Tracking Status</h3>
+                    <p class="text-slate-500 text-sm">Pembaruan status real-time 5 tahap oleh operator yang terintegrasi penuh ke halaman tracking pelanggan.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4 font-black">04</div>
+                    <h3 class="text-xl font-bold mb-2">Pembayaran & Struk</h3>
+                    <p class="text-slate-500 text-sm">Validasi nominal pembayaran, hitung kembalian otomatis, serta pembuatan cetak struk/nota digital.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4 font-black">05</div>
+                    <h3 class="text-xl font-bold mb-2">Login & Autentikasi (RBAC)</h3>
+                    <p class="text-slate-500 text-sm">Keamanan berlapis menggunakan enkripsi bcrypt hash dan pembagian hak akses (Admin, Kasir, Operator).</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-4 font-black">06</div>
+                    <h3 class="text-xl font-bold mb-2">Laporan & Dashboard</h3>
+                    <p class="text-slate-500 text-sm">Rekapitulasi total pendapatan, grafik transaksi harian/bulanan untuk mempermudah audit owner.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-sultanDark text-slate-400 text-center py-8 border-t border-slate-800 text-sm">
+        <p>&copy; 2026 Kelompok 2 - D'Sultan Laundry Padang. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Data Mockup sesuai UI Mockup di PPT Slide 18 & 19
+        const databasePesanan = {
+            "TRX-0045": {
+                nama: "Budi Santoso",
+                layanan: "Cuci + Setrika • 3 kg • Rp 28.000",
+                status: "DICUCI",
+                estimasi: "Hari ini, pukul 17.00 WIB"
+            },
+            "TRX-0044": {
+                nama: "Rina Putri",
+                layanan: "Cuci Kering • 2 kg • Rp 15.000",
+                status: "SIAP AMBIL",
+                estimasi: "Sudah selesai, silahkan datang ke counter D'Sultan Laundry!"
+            },
+            "TRX-0043": {
+                nama: "Ahmad Fauzi",
+                layanan: "Express • 4.5 kg • Rp 45.000",
+                status: "DISETRIKA",
+                estimasi: "Hari ini, pukul 16.00 WIB"
+            }
+        };
+
+        function lacakPesanan() {
+            const input = document.getElementById("inputKode").value.trim().toUpperCase();
+            const errorBox = document.getElementById("errorBox");
+            const hasilTracking = document.getElementById("hasilTracking");
+
+            // Reset Tampilan
+            errorBox.classList.add("hidden");
+            hasilTracking.classList.add("hidden");
+
+            if (databasePesanan[input]) {
+                const data = databasePesanan[input];
+                
+                // Set data teks
+                document.getElementById("resKode").innerText = input;
+                document.getElementById("resNama").innerText = data.nama;
+                document.getElementById("resLayanan").innerText = data.layanan;
+                document.getElementById("resEstimasi").innerText = "Estimasi Selesai: " + data.estimasi;
+
+                // Atur Alur State Warna 5 Tahap
+                const urutanStatus = ["MENUNGGU", "DICUCI", "DIKERINGKAN", "DISETRIKA", "SIAP"];
+                const indexAktif = urutanStatus.indexOf(data.status);
+
+                urutanStatus.forEach((step, idx) => {
+                    const stepElement = document.getElementById("step-" + step);
+                    const iconBox = stepElement.querySelector(".icon-box");
+                    
+                    if (idx <= indexAktif) {
+                        // Selesai atau sedang di tahap ini (Warna Pink Aktif)
+                        iconBox.className = "icon-box w-12 h-12 rounded-full flex items-center justify-center bg-pink-600 text-white font-bold transition-all shadow-md ring-4 ring-pink-100";
+                    } else {
+                        // Belum dilewati (Warna Abu-Abu Muted)
+                        iconBox.className = "icon-box w-12 h-12 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-bold transition-all";
+                    }
+                });
+
+                hasilTracking.classList.remove("hidden");
+            } else {
+                errorBox.classList.remove("hidden");
+            }
+        }
+    </script>
+</body>
+</html>
